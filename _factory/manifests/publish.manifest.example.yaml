@@ -1,0 +1,16 @@
+artifact_id: sha256:REPLACE
+campaign_id: example
+human_approval_id: REPLACE
+primary_cta: https://example.invalid
+platforms:
+  youtube:
+    privacy: private
+    publish_at: null
+  tiktok:
+    privacy: private
+  instagram:
+    publish: false
+  facebook:
+    publish: false
+rollback:
+  action: unpublish_or_delete_platform_post

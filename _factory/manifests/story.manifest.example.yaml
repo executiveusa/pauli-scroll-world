@@ -1,0 +1,27 @@
+story_id: example-001
+brand: example
+audience_segment: gen-z # gen-z | adult | professional | nonprofit | custom
+desired_outcome: click_drop
+primary_cta:
+  label: Learn more
+  url: https://example.invalid
+source:
+  provenance: owned
+  evidence_file: 02_source/evidence.md
+  rights_file: 02_source/rights.md
+grammar: hook-tension-payoff-action
+hook:
+  target_seconds: 3
+runtime_target_seconds: 45
+payoff: required
+interactive_drop: true
+platforms:
+  - youtube_shorts
+  - instagram_reels
+  - tiktok
+  - facebook_reels
+approvals:
+  truth: false
+  taste: false
+  rights: false
+  publish: false
