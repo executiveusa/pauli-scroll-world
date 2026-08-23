@@ -16,7 +16,7 @@ This fork now combines two complementary systems without collapsing them into on
 
 - `skills/scroll-world/` — continuous generated world flights, frame-locked transitions, portrait chains, and the portable scrub engine.
 - `upstream/scroll-craft/` — Nate Herk's MIT-licensed ScrollCraft project, pinned as a git submodule so upstream changes can be reviewed and adopted deliberately.
-- `skills/scroll-studio/` — the local orchestration skill that decides when to use ScrollCraft, Scroll World, or a hybrid workflow.
+- `skills/scroll-studio/` — the local orchestration skill that decides when to use ScrollCraft, Scroll World, a hybrid workflow, or the Scroll Media story-to-action route.
 
 Clone with submodules when using the combined studio:
 
@@ -34,7 +34,17 @@ The default premium workflow is: **ScrollCraft plans and verifies; Scroll World 
 
 ### Locked Scroll Media audience engine
 
-Audience-facing social and campaign media now uses one canonical story contract: **HOOK → TENSION → PAYOFF → ACTION**. Gen Z, adult consumer, professional/B2B, nonprofit, and small-business outputs adapt the wrapper — tempo, evidence density, visual treatment, cultural vocabulary, platform packaging, and CTA — without forking the underlying engine. See `skills/scroll-studio/references/audience-engine.md`.
+Audience-facing social and campaign media uses one canonical story contract: **HOOK → TENSION → PAYOFF → ACTION**. Gen Z, adult consumer, professional/B2B, nonprofit, and small-business outputs adapt the wrapper — tempo, evidence density, visual treatment, cultural vocabulary, platform packaging, and CTA — without forking the underlying engine. See `skills/scroll-studio/references/audience-engine.md`.
+
+## Scroll Media ICM
+
+This repository is also the domain control library for the social-media system. A cold agent starts at `AGENTS.md`, then `CONTEXT.md`, and follows the stage pipeline:
+
+`01_strategy → 02_source → 03_story → 04_production → 05_gauntlet → 06_approval → 07_publish → 08_learn`
+
+Stable provider contracts, rights/authenticity rules, YouTube doctrine, manifests, quality gates, and capability routing live under `_factory/`. The canonical Interactive Social Drops renderer remains `executiveusa/social-media-template`; Hermes/Cosmos remains the orchestrator in `executiveusa/pauli-hermes-agent`.
+
+Public publishing is not automatic: a human must approve the exact artifact, Gauntlet evidence must exist, rights/truth checks must pass, and rollback must be recorded. Providers such as Fal, platform APIs, and multi-platform publishers are swappable behind contracts rather than embedded into the creative logic.
 
 ## Install
 
@@ -134,8 +144,8 @@ skills/scroll-world/
 
 <a href="https://www.star-history.com/?type=date&repos=oso95%2Fscroll-world">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=oso95%2Fscroll-world&type=date&theme=dark&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=oso95%2Fscroll-world&type=date&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=oso95/scroll-world&type=date&theme=dark&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=oso95/scroll-world&type=date&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=oso95/scroll-world&type=date&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
  </picture>
 </a>
