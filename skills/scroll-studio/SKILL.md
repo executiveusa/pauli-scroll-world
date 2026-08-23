@@ -10,6 +10,14 @@ Scroll Studio is the orchestration layer for this repository. It does not replac
 - `skills/scroll-world/` owns generated continuous-world flights, seam-locked scene chains, Higgsfield/Codex asset generation, portrait chains, and the portable scrub engine.
 - `upstream/scroll-craft/plugins/nateherk-design/skills/scrollcraft/` owns page grammar selection, feeling curves, signature interactions, fingerprint uniqueness, design taste rules, preflight tooling, and browser verification.
 
+## Locked Scroll Media audience engine
+
+For social, campaign, fundraising, product, recruiting, sales, and other audience-facing media, use `references/audience-engine.md` as the canonical adaptation contract.
+
+**Core story contract:** `HOOK → TENSION → PAYOFF → ACTION`.
+
+Do not create separate disconnected content systems for Gen Z, adult consumer, professional/B2B, nonprofit, or small-business audiences. Keep the same underlying story engine and change tempo, evidence density, visual treatment, cultural vocabulary, platform packaging, and CTA as defined in the locked reference. Do not fork the core engine without an explicit versioned decision.
+
 ## Non-negotiable order
 
 1. Inspect the existing site/repo before changing anything.
@@ -59,4 +67,4 @@ A build is not complete because it renders or deploys. Require evidence for:
 
 `scroll-craft` is pinned as a git submodule under `upstream/scroll-craft`. Do not edit upstream files for project-specific changes. Extend behavior in this repository. When updating upstream, review its changelog and verification rules before advancing the pinned commit.
 
-See `references/workflows.md` for reusable commercial workflows.
+See `references/workflows.md` for reusable commercial workflows and `references/audience-engine.md` for the locked audience adaptation engine.
