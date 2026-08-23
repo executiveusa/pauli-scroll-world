@@ -1,0 +1,4 @@
+[submodule "upstream/scroll-craft"]
+	path = upstream/scroll-craft
+	url = https://github.com/nateherkai/scroll-craft.git
+	branch = main
