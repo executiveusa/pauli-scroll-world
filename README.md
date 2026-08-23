@@ -32,6 +32,10 @@ git submodule update --init --recursive
 
 The default premium workflow is: **ScrollCraft plans and verifies; Scroll World supplies continuous generated-flight media only where it materially improves the experience.** See `skills/scroll-studio/references/workflows.md` for reusable commercial workflows.
 
+### Locked Scroll Media audience engine
+
+Audience-facing social and campaign media now uses one canonical story contract: **HOOK → TENSION → PAYOFF → ACTION**. Gen Z, adult consumer, professional/B2B, nonprofit, and small-business outputs adapt the wrapper — tempo, evidence density, visual treatment, cultural vocabulary, platform packaging, and CTA — without forking the underlying engine. See `skills/scroll-studio/references/audience-engine.md`.
+
 ## Install
 
 ### Claude Code — as a plugin (recommended)
@@ -130,7 +134,7 @@ skills/scroll-world/
 
 <a href="https://www.star-history.com/?type=date&repos=oso95%2Fscroll-world">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=oso95/scroll-world&type=date&theme=dark&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=oso95%2Fscroll-world&type=date&theme=dark&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=oso95%2Fscroll-world&type=date&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=oso95/scroll-world&type=date&legend=top-left&sealed_token=rsHNX9eWfbhlu820oC1dzsc66Y8UZI4dawuHvAUlbn36F0gwOWXRDi-Qq4QFopkoEJE7bzgXPUkAmSnmMcglxAo_rM7TvGDKFehk5MzprmeT2euDRbHnTQZIxEWwjjpGQ3nodpdblW6WjTssURtDxXO2MCVL_WgJ_WnCIoVbV8qhsB_Z-Eeo8KCyVerC" />
  </picture>
