@@ -16,6 +16,7 @@ This fork now combines two complementary systems without collapsing them into on
 
 - `skills/scroll-world/` — continuous generated world flights, frame-locked transitions, portrait chains, and the portable scrub engine.
 - `upstream/scroll-craft/` — Nate Herk's MIT-licensed ScrollCraft project, pinned as a git submodule so upstream changes can be reviewed and adopted deliberately.
+- `skills/walker-story/` — scroll-scrubbed walker scenes and infinite-scroll chapter stories, vanilla JS.
 - `skills/scroll-studio/` — the local orchestration skill that decides when to use ScrollCraft, Scroll World, a hybrid workflow, or the Scroll Media story-to-action route.
 
 Clone with submodules when using the combined studio:
