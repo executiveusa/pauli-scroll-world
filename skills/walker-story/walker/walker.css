@@ -1,0 +1,59 @@
+.walker {
+  position: relative;
+  height: var(--run, 300vh);
+}
+.walker__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.walker canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.walker__meter {
+  position: absolute;
+  left: 4vw;
+  right: 4vw;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  height: 2px;
+  background: #8884;
+}
+.walker__meter i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+/* phones and tall windows: a 4:3 band keeps the whole subject in frame */
+@media (max-aspect-ratio: 1/1) {
+  .walker canvas {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 75vw;
+    transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    height: 100vh;
+    height: 100svh;
+  }
+  .walker__meter {
+    display: none;
+  }
+}
+a[data-next] {
+  display: block;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: inherit;
+  font-size: 1.25rem;
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Chapter one</title>
+    <link rel="stylesheet" href="walker.css" />
+  </head>
+  <body>
+    <main data-story data-auto="3">
+      <article data-chapter data-title="Chapter one">
+        <section
+          class="walker"
+          data-walker
+          data-frames="one/f/{n}.webp"
+          data-frames-tall="one/m/{n}.webp"
+          data-count="115"
+          data-still="72"
+        >
+          <div class="walker__pin">
+            <canvas role="img" aria-label="Describe what the subject does in this chapter"></canvas>
+            <div class="walker__meter" aria-hidden="true"><i></i></div>
+          </div>
+        </section>
+        <a data-next rel="next" href="two.html">Chapter two</a>
+      </article>
+    </main>
+    <footer></footer>
+    <script src="walker.js" defer></script>
+    <script src="story.js" defer></script>
+  </body>
+</html>
