@@ -152,7 +152,8 @@
           size();
         } else release();
       },
-      { rootMargin: '150% 0px' },
+      // pixels: a percent margin would follow the width, not the height
+      { rootMargin: `${Math.round(innerHeight * 1.5)}px 0px` },
     );
     const resized = new ResizeObserver(() => {
       if (near) size();

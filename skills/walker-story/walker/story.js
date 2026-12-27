@@ -25,31 +25,37 @@
     'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
   story.after(status);
 
-  // the address bar and title follow whichever chapter crosses the middle of the screen
-  const reading = new IntersectionObserver(
-    (entries) => {
+  // the address bar and title follow whichever chapter crosses the middle of the screen.
+  // Percent rootMargins resolve against the width, so use pixels from the height.
+  let reading, ahead;
+  const pending = new Set(); // next links still waiting to auto-load
+  function observe() {
+    reading?.disconnect();
+    ahead?.disconnect();
+    const half = Math.floor((innerHeight - 1) / 2);
+    reading = new IntersectionObserver(entries => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         history.replaceState(history.state, '', target.dataset.url);
         document.title = target.dataset.title || document.title;
       }
-    },
-    { rootMargin: '-50% 0px -50% 0px' },
-  );
-
-  const ahead = new IntersectionObserver(
-    (entries) => {
+    }, { rootMargin: `-${half}px 0px -${half}px 0px` });
+    ahead = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting || busy || auto >= limit) continue;
         auto++;
         load(e.target);
       }
-    },
-    { rootMargin: '0px 0px 150% 0px' },
-  );
+    }, { rootMargin: `0px 0px ${Math.round(innerHeight * 1.5)}px 0px` });
+    for (const chapter of story.querySelectorAll('[data-chapter]')) reading.observe(chapter);
+    for (const link of pending) if (link.isConnected) ahead.observe(link);
+  }
 
   function absolutize(chapter, base) {
-    const fix = (v) => new URL(v.replaceAll('{n}', '__N__'), base).href.replaceAll('__N__', '{n}');
+    const fix = (v) =>
+      v.startsWith('#')
+        ? v
+        : new URL(v.replaceAll('{n}', '__N__'), base).href.replaceAll('__N__', '{n}');
     for (const name of ['href', 'src', 'poster', 'data-frames', 'data-frames-tall'])
       for (const el of chapter.querySelectorAll(`[${name}]`))
         el.setAttribute(name, fix(el.getAttribute(name)));
@@ -74,6 +80,7 @@
     if (!link) return;
     const target = new URL(link.href, url);
     if (target.origin !== location.origin || seen.has(target.href)) return; // leave it a plain link
+    pending.add(link);
     ahead.observe(link);
     link.addEventListener('click', onClick);
   }
@@ -102,6 +109,7 @@
       chapter.dataset.title ||= doc.title;
       history.scrollRestoration = 'manual'; // a reload should open this chapter at its top
       seen.add(url.split('#')[0]);
+      pending.delete(link);
       ahead.unobserve(link);
       link.remove();
       story.append(chapter);
@@ -113,6 +121,7 @@
     } catch {
       // hand the link back to the browser: the next tap opens the chapter as a page
       busy = false;
+      pending.delete(link);
       ahead.unobserve(link);
       link.removeEventListener('click', onClick);
       link.removeAttribute('aria-busy');
@@ -121,5 +130,11 @@
   }
 
   const first = story.querySelector('[data-chapter]');
-  if (first) register(first, location.href);
+  observe();
+  addEventListener('resize', observe);
+  if (first) {
+    // pin relative URLs now: the address bar moves to other chapters later
+    absolutize(first, location.href);
+    register(first, location.href);
+  }
 })();
